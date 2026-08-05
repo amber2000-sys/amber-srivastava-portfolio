@@ -1,0 +1,317 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens — pure black theme with emerald→cyan accent
+------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #050506;
+  --color-foreground: #f4f4f5;
+
+  --color-card: #0a0a0c;
+  --color-card-foreground: #fafafa;
+
+  --color-muted: #131316;
+  --color-muted-foreground: #8f8f99;
+  --color-subtle: #6b6b75;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-input: rgba(255, 255, 255, 0.14);
+  --color-ring: rgba(52, 211, 153, 0.45);
+
+  --color-accent: #34d399;
+  --color-accent-soft: #6ee7b7;
+  --color-accent-alt: #22d3ee;
+  --color-accent-deep: #0e8f6b;
+
+  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 60px -24px rgba(52, 211, 153, 0.28);
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.6s ease-out infinite;
+  --animate-grid: grid-fade 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes grid-fade {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------ */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(52, 211, 153, 0.28);
+    color: #ffffff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050506;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    border: 2px solid #050506;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 211, 153, 0.4);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Component classes used across the site
+------------------------------------------------------------------ */
+@layer components {
+  .geist-font {
+    font-family: var(--font-display);
+    font-feature-settings: 'ss01', 'cv01';
+  }
+
+  .inter-font {
+    font-family: var(--font-sans);
+  }
+
+  .mono-font {
+    font-family: var(--font-mono);
+    font-feature-settings: 'zero';
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(100deg, #ffffff 0%, #6ee7b7 42%, #22d3ee 78%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-text-soft {
+    background-image: linear-gradient(180deg, #fafafa 0%, #9ca3af 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.09) 25%,
+      rgba(255, 255, 255, 0.14) 50%,
+      rgba(255, 255, 255, 0.09) 75%,
+      transparent 100%
+    );
+  }
+
+  /* No backdrop-filter here on purpose: these cards appear dozens of times per
+     page and blurring each one is the single most expensive thing you can do to
+     scroll performance. The layered gradient reads the same over a black page. */
+  .glass-card {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.058) 0%, rgba(255, 255, 255, 0.016) 100%),
+      rgba(10, 10, 12, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(110, 231, 183, 0.32);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 40px 90px -50px rgba(52, 211, 153, 0.35);
+  }
+
+  .glass-button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .glass-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .primary-button {
+    position: relative;
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.95) 0%, rgba(13, 148, 110, 0.95) 100%);
+    color: #04120d;
+    border: 1px solid rgba(167, 243, 208, 0.4);
+    box-shadow:
+      0 10px 30px -12px rgba(52, 211, 153, 0.6),
+      0 1px 0 0 rgba(255, 255, 255, 0.35) inset;
+    transition: all 0.28s ease;
+    font-weight: 600;
+  }
+
+  .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 44px -14px rgba(52, 211, 153, 0.72),
+      0 1px 0 0 rgba(255, 255, 255, 0.4) inset;
+  }
+
+  .skill-badge {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.25s ease;
+  }
+
+  .skill-badge:hover {
+    border-color: rgba(110, 231, 183, 0.35);
+    color: #d1fae5;
+  }
+
+  .project-image {
+    background:
+      radial-gradient(120% 120% at 15% 10%, rgba(52, 211, 153, 0.18) 0%, transparent 55%),
+      radial-gradient(100% 100% at 85% 90%, rgba(34, 211, 238, 0.16) 0%, transparent 60%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  /* Film grain: desktop only — a full-viewport composited layer costs real
+     frames on mobile GPUs for an effect nobody notices on a small screen. */
+  @media (min-width: 1024px) {
+    .noise-overlay::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .loader {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-top-color: var(--color-accent);
+    animation: spin 0.9s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
